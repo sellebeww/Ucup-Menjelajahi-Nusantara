@@ -64,3 +64,7 @@ Atlas yang dipakai: `assets/characters/{ucup,sari,gori,kirana,atok,rimba}-walk.p
 
 Ilustrasi: `assets/world/journey.png`. Atlas peninggalan: `assets/world/relics.png`. 
 Peta merupakan kepulauan rekaan yang terinspirasi Nusantara.
+
+## Lisensi
+
+Kode sumber dirilis di bawah [Lisensi MIT](LICENSE). Copyright (c) 2026 Vassel Goleyu.

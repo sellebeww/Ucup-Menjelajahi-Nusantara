@@ -9,8 +9,8 @@
     "test:browser": "node tests/browser-smoke.mjs"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Vassel Goleyu",
+  "license": "MIT",
   "description": "Petualangan santai di kepulauan Nusantara dengan jurnal, teman perjalanan, dan minigame.",
   "devDependencies": {
     "http-server": "^14.1.1"
