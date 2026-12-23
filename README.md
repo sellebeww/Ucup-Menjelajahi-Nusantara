@@ -47,9 +47,11 @@ Buka **http://localhost:5501/login.html**. Jika server sudah berjalan, cukup mua
 npm test
 ```
 
-Tiga belas tes unit menggunakan test runner bawaan Node.js, tanpa dependensi tambahan. Mencakup seluruh bab, syarat buka karakter, klaim hadiah satu kali, migrasi simpanan, penemuan, ajakan harian, simpanan rusak, penyimpanan browser yang diblokir, pergantian hari, serta timer minigame pada frame rate rendah dan tab tersembunyi.
+Tes unit menggunakan test runner bawaan Node.js, tanpa dependensi tambahan. Mencakup tidur, kemah, perjalanan cepat, pemulihan, simpan/muat lengkap, skor dan syarat menang keempat minigame, pembatalan percakapan, seluruh bab, syarat buka karakter, klaim hadiah satu kali, migrasi simpanan, penemuan, ajakan harian, simpanan rusak, penyimpanan browser yang diblokir, pergantian hari, serta timer minigame pada frame rate rendah dan tab tersembunyi.
 
-Tes browser membutuhkan Chrome dengan DevTools port 9223 dan server pada 5501. Contoh di macOS:
+GitHub Actions menjalankan `npm ci` dan `npm test` pada setiap push ke `main` dan pull request. Tes browser berjalan sebagai job terpisah yang belum memblokir hasil CI.
+
+Tes browser membutuhkan Chrome dan Node.js 22 atau lebih baru, dengan DevTools port 9223 dan server pada 5501. Contoh di macOS:
 
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --remote-debugging-port=9223 --user-data-dir=/tmp/ucup-browser-check
