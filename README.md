@@ -73,7 +73,7 @@ Aktivasi cukup sekali oleh pemilik repo:
 3. Push ke `main`, atau buka **Actions > Pages > Run workflow** jika workflow sudah ada di GitHub.
 4. Setelah workflow hijau, alamat situs tampil di **Settings > Pages**. Kunjungan pertama ke alamat itu membuka layar awal.
 
-Jika workflow berjalan sebelum Pages diaktifkan, langkah `configure-pages` gagal. Aktifkan Pages, lalu jalankan ulang workflow.
+Jika workflow berjalan sebelum Pages diaktifkan, job `deploy` gagal. Aktifkan Pages, lalu jalankan ulang workflow.
 
 ## Aset
 
