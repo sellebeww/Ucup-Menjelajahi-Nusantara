@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "http-server -c-1 -p 5501 -o /login.html",
     "start": "http-server -c-1 -p 5501 -o /login.html",
+    "build": "rm -rf dist && mkdir dist && cp -R *.html *.css index.js login.js LICENSE assets audio avatars characters data img js dist && rm dist/audio/mapOffDulu.wav",
     "test": "node --test tests/*.test.cjs",
     "test:browser": "node tests/browser-smoke.mjs"
   },
