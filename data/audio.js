@@ -1,4 +1,4 @@
 const audio = {
-    Map: new Audio('./audio/mapOffDulu.wav')
+    Map: new Audio('./audio/mapOffDulu.mp3')
   };
   audio.Map.loop = true;
