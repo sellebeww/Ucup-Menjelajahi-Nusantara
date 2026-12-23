@@ -351,7 +351,8 @@ h1 em {
 
 .postcard-bottom>span:last-child {
   font:10px var(--font);
-  letter-spacing:2px
+  letter-spacing:2px;
+  white-space:nowrap
 }
 
 .postcard-map {
@@ -401,7 +402,7 @@ h1 em {
 
 .traveler-note {
   position:absolute;
-  bottom:35px;
+  bottom:0;
   left:-28px;
   display:flex;
   gap:15px;
@@ -874,12 +875,12 @@ h1 em {
     max-width:430px;
     width:90%;
     margin:20px auto 0;
-    padding-bottom:65px
+    padding-bottom:90px
   }
 
   .traveler-note {
     left:-15px;
-    bottom:13px
+    bottom:3px
   }
 
   .postage-stamp {
