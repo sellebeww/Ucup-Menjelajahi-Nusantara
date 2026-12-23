@@ -1,5 +1,7 @@
 # Ucup — Menjelajah Nusantara
 
+**[Main Sekarang](https://sellebeww.github.io/Ucup-Menjelajahi-Nusantara/)**
+
 Game petualangan browser berbahasa Indonesia: tujuh wilayah, enam karakter, lima bab cerita, tujuh peninggalan, sistem hari, dan empat minigame. Progres disimpan di browser yang sama menggunakan localStorage. Semua aset dan permainan berjalan lokal tanpa API.
 
 Pratinjau: [layar awal](docs/previews/welcome-desktop.png), [karakter](docs/previews/characters-desktop.png), [tantangan](docs/previews/challenges-desktop.png), [Irama Bambu](docs/previews/rhythm-mobile.png), [game di HP](docs/previews/world-mobile.png), dan [jurnal di HP](docs/previews/journal-mobile.png).
