@@ -94,7 +94,7 @@ function enterWorld() {
   playSound('start-sound');
   enterBtn.disabled = true;
   document.body.classList.add('leaving');
-  setTimeout(() => { window.location.href = 'index.html'; }, 400);
+  setTimeout(() => { window.location.href = 'index.html#main'; }, 400);
 }
 enterBtn.onclick = enterWorld;
 nameInput.value = GameStorage.get('playerName', '').slice(0, 14);

@@ -46,8 +46,10 @@ async function viewport(width,height,mobile=false){await send('Emulation.setDevi
 function pass(name){console.log(`PASS ${name}`);}
 try {
   await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Page.bringToFront');
-  await viewport(1440,1000);await send('Page.navigate',{url:`${base}/login.html`});
-  await waitFor(`document.querySelector('#loading-screen')?.hidden`);
+  await viewport(1440,1000);await send('Page.navigate',{url:`${base}/`});
+  await waitFor(`location.pathname.endsWith('/login.html') && document.querySelector('#loading-screen')?.hidden`);
+  assert.equal(await evaluate(`document.getElementById('continue-btn').hidden`),true);assert.equal(await evaluate('GameStorage.read()'),null);
+  pass('first visit to the site root opens the welcome screen');
   await shot('01-welcome-desktop');
   await click('#login-btn');assert.equal(await evaluate(`document.getElementById('player-name').getAttribute('aria-invalid')`),'true');
   await evaluate(`nameInput.value='Penjelajah';document.getElementById('welcome-form').requestSubmit()`);
@@ -242,6 +244,13 @@ try {
   assert.equal(await evaluate('document.documentElement.scrollWidth>innerWidth'),false);
   await shot('12-welcome-mobile');await click('#continue-btn');await waitFor('!!window.Expedition && !!window.Minigames');
   pass('mobile welcome and continue saved journey');
+  await send('Page.navigate',{url:'about:blank'});await send('Page.navigate',{url:`${base}/`});await waitFor('!!window.Expedition && !!window.Minigames');await sleep(500);
+  assert.equal(await evaluate(`location.pathname.endsWith('/login.html')`),false);
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:`Storage.prototype.getItem=()=>null;Storage.prototype.setItem=()=>{throw Error('full')}`});
+  await send('Page.navigate',{url:'about:blank'});await send('Page.navigate',{url:`${base}/`});await waitFor(`location.pathname.endsWith('/login.html') && document.querySelector('#loading-screen')?.hidden`);
+  await evaluate(`nameInput.value='Penjelajah';document.getElementById('welcome-form').requestSubmit()`);await click('#enter-btn');
+  await waitFor('!!window.Expedition && !!window.Minigames');await sleep(500);assert.equal(await evaluate(`location.pathname.endsWith('/login.html')`),false);
+  pass('returning players skip the welcome screen; failed storage never loops back to it');
   const errors=page.events.filter(e=>e.method==='Runtime.exceptionThrown');
   const failed=page.events.filter(e=>e.method==='Network.responseReceived'&&e.params.response.status>=400).map(e=>({url:e.params.response.url,status:e.params.response.status}));
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);

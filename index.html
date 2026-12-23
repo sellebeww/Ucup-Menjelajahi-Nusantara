@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Ucup Menjelajah Nusantara</title>
+  <script>
+    // Kunjungan pertama mulai dari layar awal. #main dari login mencegah putaran saat simpanan gagal ditulis.
+    try {
+      if (location.hash !== '#main' && !localStorage.getItem('characterId') && !localStorage.getItem('ucup.expedition.v2')) location.replace('login.html');
+    } catch { /* penyimpanan diblokir: langsung bermain */ }
+  </script>
   <link rel="icon" href="img/tas.png" type="image/png" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="expedition.css" />
