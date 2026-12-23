@@ -60,6 +60,19 @@ npm run test:browser
 
 Tes membuat konteks browser terpisah dan menghapus konteks itu setelah selesai. Simpanan pemain tidak disentuh. Pengujian mencakup masuk game, gerakan, panel, empat kemenangan minigame, animasi semua karakter, aksi bab pertama, pembatalan percakapan, pendekatan yang dapat dipijak untuk setiap peninggalan, simpan/muat, pergantian hari, serta viewport 390 × 844 dan 320 × 640. Posisi pemain diatur sebagai fixture untuk menguji interaksi; input minigame memakai tombol/keyboard pada waktu nyata. Screenshot default berada di `/private/tmp/ucup-checks`; ubah dengan `UCUP_TEST_OUTPUT`. URL dapat diatur melalui `UCUP_TEST_URL` dan `UCUP_DEBUG_URL`.
 
+## Deploy ke GitHub Pages
+
+`npm run build` menyalin file game ke `dist/` tanpa tes, dokumentasi, dan master musik WAV. Semua path aset relatif, jadi game berjalan di bawah subpath nama repo. Workflow `.github/workflows/pages.yml` membangun dan menerbitkan `dist/` pada setiap push ke `main`.
+
+Aktivasi cukup sekali oleh pemilik repo:
+
+1. Buka **Settings > Pages** di repo GitHub.
+2. Pada **Build and deployment > Source**, pilih **GitHub Actions**.
+3. Push ke `main`, atau buka **Actions > Pages > Run workflow** jika workflow sudah ada di GitHub.
+4. Setelah workflow hijau, alamat situs tampil di **Settings > Pages**. Tambahkan `login.html` di akhir alamat untuk membuka layar awal.
+
+Jika workflow berjalan sebelum Pages diaktifkan, langkah `configure-pages` gagal. Aktifkan Pages, lalu jalankan ulang workflow.
+
 ## Aset
 
 Atlas yang dipakai: `assets/characters/{ucup,sari,gori,kirana,atok,rimba}-walk.png`, masing-masing 4 kolom × 4 baris dengan latar transparan. Baris menunjukkan bawah, kiri, kanan, atas; kolom memuat empat pose langkah. Potret dan strip animasi disiapkan oleh `js/spritesheet.js` dan di-cache.
